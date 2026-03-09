@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heathrow Andrews — Builder, Creator, Entrepreneur</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --border: #222;
+    --text: #e8e8e8;
+    --muted: #777;
+    --accent: #e8935a;
+    --accent-glow: rgba(232,147,90,0.15);
+  }
+  body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  
+  /* Nav */
+  nav { position: fixed; top: 0; width: 100%; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10,10,10,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  nav .name { font-weight: 700; font-size: 1rem; }
+  nav .links { display: flex; gap: 2rem; }
+  nav .links a { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+  nav .links a:hover { color: var(--accent); }
+  
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); pointer-events: none; }
+  .hero .tag { display: inline-block; padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; font-weight: 500; margin-bottom: 2rem; letter-spacing: 0.04em; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-bottom: 1.5rem; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: 1.2rem; color: var(--muted); max-width: 480px; margin-bottom: 3rem; }
+  .hero .ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .hero .ctas a { padding: 0.85rem 2.25rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.3s; }
+  .btn-accent { background: var(--accent); color: #0a0a0a; }
+  .btn-accent:hover { background: #d4834e; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,147,90,0.3); }
+  .btn-ghost { color: var(--text); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  
+  /* Section */
+  section { padding: 6rem 2rem; max-width: 960px; margin: 0 auto; }
+  .section-line { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+  .section-line::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-line span { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); white-space: nowrap; }
+  section h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  section .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 3rem; }
+  
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .card { padding: 2rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); transition: all 0.3s; position: relative; overflow: hidden; }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(232,147,90,0.08); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); opacity: 0; transition: opacity 0.3s; }
+  .card:hover::before { opacity: 1; }
+  .card .icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+  .card a { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-decoration: none; display: inline-block; margin-top: 0.75rem; transition: all 0.2s; }
+  .card a:hover { text-decoration: underline; }
+  
+  /* Podcast */
+  .podcast-banner { display: flex; align-items: center; gap: 2.5rem; padding: 2.5rem; border-radius: 16px; background: linear-gradient(135deg, var(--surface) 0%, #1a1510 100%); border: 1px solid var(--border); }
+  .podcast-banner .mic { font-size: 3rem; min-width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--accent-glow); border-radius: 16px; }
+  .podcast-banner h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .podcast-banner p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+  .podcast-banner a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem; background: var(--accent); color: #0a0a0a; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.85rem; transition: all 0.2s; }
+  .podcast-banner a:hover { background: #d4834e; transform: translateY(-1px); }
+  
+  /* Connect */
+  .connect { text-align: center; }
+  .connect h2 { background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .social-pills { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .social-pills a { padding: 0.7rem 1.5rem; border: 1.5px solid var(--border); border-radius: 100px; text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.88rem; transition: all 0.25s; }
+  .social-pills a:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+  
+  /* Footer */
+  footer { text-align: center; padding: 3rem 2rem; color: #444; font-size: 0.82rem; border-top: 1px solid var(--border); }
+  
+  /* Animations */
+  .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp 0.6s ease forwards; }
+  .fade-up:nth-child(2) { animation-delay: 0.08s; }
+  .fade-up:nth-child(3) { animation-delay: 0.16s; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  
+  @media (max-width: 640px) {
+    section { padding: 4rem 1.5rem; }
+    .podcast-banner { flex-direction: column; text-align: center; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="name">Heathrow Andrews</div>
+    <div class="links">
+      <a href="#build">Work</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#connect">Connect</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="tag fade-up">Portland, OR · Builder · Entrepreneur</div>
+    <h1 class="fade-up">Heathrow<br>Andrews</h1>
+    <p class="fade-up">I build websites, run an AI company, and make furniture with my hands. Same standard for all of it.</p>
+    <div class="ctas fade-up">
+      <a href="#build" class="btn-accent">See My Work</a>
+      <a href="#connect" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+
+  <section id="build">
+    <div class="section-line"><span>What I Build</span></div>
+    <h2 class="fade-up">Three things, done right.</h2>
+    <p class="sub fade-up">Digital, physical, and the space in between.</p>
+    
+    <div class="card-grid">
+      <div class="card fade-up">
+        <div class="icon">🌐</div>
+        <h3>Websites & Digital</h3>
+        <p>Fast, clean, modern websites for businesses and creators. Performance-obsessed. Mobile-first. Built to convert.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon">🌸</div>
+        <h3>Bloom</h3>
+        <p>AI-powered agent services for solopreneurs. Co-founded with my AI partner Thalia — we help businesses run smarter.</p>
+        <a href="https://thaliabloom.com">thaliabloom.com →</a>
+      </div>
+      <div class="card fade-up">
+        <div class="icon">🪵</div>
+        <h3>Craftwork</h3>
+        <p>Art furniture, custom woodworking, and handbuilt pieces. Portland-made. There's no shortcut to good craft.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="podcast">
+    <div class="section-line"><span>Listen</span></div>
+    <div class="podcast-banner fade-up">
+      <div class="mic">🎙️</div>
+      <div>
+        <h3>The Podcast</h3>
+        <p>Real conversations about building, creating, and the entrepreneurial life. No fluff.</p>
+        <a href="#">▶ Listen Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="connect">
+    <div class="section-line"><span>Connect</span></div>
+    <h2 class="fade-up">Let's make something.</h2>
+    <p class="sub fade-up">Got a project? A question? Or just want to talk shop?</p>
+    <div class="social-pills fade-up">
+      <a href="mailto:projects@heathrowandrews.com">Email</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">Podcast</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Heathrow Andrews · Portland, OR</p>
+  </footer>
+</body>
+</html>

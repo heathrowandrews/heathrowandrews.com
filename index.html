@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heathrow Andrews</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #1a1a1a;
+    background: #fafafa;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+    background: rgba(250,250,250,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  nav .name { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+  nav .name a { text-decoration: none; color: inherit; }
+  nav .links { display: flex; gap: 2rem; }
+  nav .links a {
+    text-decoration: none; color: #666;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav .links a:hover { color: #1a1a1a; }
+
+  /* Hero — split with photo */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+  }
+  .hero-text .tagline {
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+  }
+  .hero-text .ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-text .ctas a {
+    padding: 0.75rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+  .btn-primary { background: #1a1a1a; color: #fff; }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: #1a1a1a; border: 1.5px solid #ddd; }
+  .btn-secondary:hover { border-color: #1a1a1a; transform: translateY(-1px); }
+
+  .hero-photo { position: relative; }
+  .hero-photo img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+  }
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 12px -12px -12px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    z-index: -1;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Sections */
+  section {
+    padding: 6rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+  .section-sub {
+    color: #888;
+    font-size: 1.05rem;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Work Grid — clickable cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .card {
+    display: block;
+    padding: 2.5rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #eee;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, #6366f1, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+  }
+  .card:hover::before { opacity: 1; }
+  .card .icon-wrap {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #f5f5f5;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .card .icon-wrap svg { width: 22px; height: 22px; stroke: #1a1a1a; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+  }
+  .card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { color: #666; font-size: 0.95rem; line-height: 1.55; }
+  .card .arrow {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    transition: transform 0.2s;
+  }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  /* Podcast */
+  .podcast-card {
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 20px;
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .podcast-card .wave-bg {
+    position: absolute;
+    right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    display: flex; align-items: center; gap: 4px;
+    opacity: 0.08;
+  }
+  .wave-bar {
+    width: 3px; background: #fff; border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .wave-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+  .wave-bar:nth-child(2) { height: 35px; animation-delay: 0.15s; }
+  .wave-bar:nth-child(3) { height: 25px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(4) { height: 45px; animation-delay: 0.45s; }
+  .wave-bar:nth-child(5) { height: 30px; animation-delay: 0.6s; }
+  .wave-bar:nth-child(6) { height: 20px; animation-delay: 0.75s; }
+  .wave-bar:nth-child(7) { height: 40px; animation-delay: 0.9s; }
+  .wave-bar:nth-child(8) { height: 22px; animation-delay: 1.05s; }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.4); }
+  }
+  .podcast-icon {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .podcast-icon svg { width: 32px; height: 32px; stroke: #fff; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .podcast-content { position: relative; z-index: 1; }
+  .podcast-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .podcast-card p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 1rem; max-width: 400px; }
+  .podcast-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .podcast-links a {
+    padding: 0.5rem 1rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; color: #fff;
+    text-decoration: none; font-weight: 500; font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .podcast-links a:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+  /* Connect */
+  .connect { text-align: center; }
+  .socials { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .social-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border: 1.5px solid #ddd; border-radius: 100px;
+    text-decoration: none; color: #1a1a1a;
+    font-weight: 500; font-size: 0.9rem;
+    transition: all 0.25s;
+  }
+  .social-pill svg { width: 18px; height: 18px; fill: currentColor; }
+  .social-pill:hover { background: #1a1a1a; color: #fff; border-color: #1a1a1a; transform: translateY(-2px); }
+  .email-line { margin-top: 1.5rem; color: #888; font-size: 0.95rem; }
+  .email-line a { color: #1a1a1a; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+  .email-line a:hover { color: #6366f1; }
+
+  footer { text-align: center; padding: 3rem 2rem; color: #bbb; font-size: 0.8rem; border-top: 1px solid #eee; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 2rem; padding-top: 7rem; }
+    .hero-text .ctas { justify-content: center; }
+    .hero-photo { order: -1; max-width: 320px; margin: 0 auto; }
+    .hero-photo::after { display: none; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 1.25rem 1.5rem; }
+    nav .links { gap: 1.25rem; }
+    section { padding: 4rem 1.5rem; }
+    .podcast-card { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .podcast-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="name"><a href="index.html">Heathrow Andrews</a></div>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#connect">Connect</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Heathrow<br>Andrews</h1>
+      <p class="tagline">Builder. Entrepreneur. Creator.<br>I make things — digital, physical, and everything in between.</p>
+      <div class="ctas">
+        <a href="#work" class="btn-primary">See My Work</a>
+        <a href="#connect" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/portrait.jpg" alt="Heathrow Andrews holding a resin river art piece">
+    </div>
+  </div>
+
+  <section id="work">
+    <h2 class="reveal">What I Build</h2>
+    <p class="section-sub reveal">Three lanes, one throughline — make something worth making.</p>
+    <div class="grid">
+      <a href="digital.html" class="card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="label">Digital</div>
+        <h3>Websites & Web Projects</h3>
+        <p>Fast, clean, modern sites for businesses and creators. No bloat, no monthly subscriptions.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a href="bloom.html" class="card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </div>
+        <div class="label">AI + Agents</div>
+        <h3>Bloom</h3>
+        <p>AI agent services for solopreneurs and operators. Co-founded with my AI partner Thalia.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a href="craft.html" class="card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="label">Craft</div>
+        <h3>Woodworking & Art Furniture</h3>
+        <p>Custom pieces built by hand in Portland. Functional art for people who care.</p>
+        <span class="arrow">See gallery →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="podcast">
+    <h2 class="reveal">The Podcast</h2>
+    <p class="section-sub reveal">Real conversations about building, creating, and figuring it out.</p>
+    <div class="podcast-card reveal">
+      <div class="wave-bg">
+        <div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div>
+      </div>
+      <div class="podcast-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </div>
+      <div class="podcast-content">
+        <h3>Podcast Material</h3>
+        <p>No scripts, no polish — just honest talk about making things and making a living doing it.</p>
+        <div class="podcast-links">
+          <a href="https://www.tiktok.com/@podcast.material.podcast">📱 TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="connect">
+    <h2 class="reveal">Let's Connect</h2>
+    <p class="section-sub reveal">Always down to talk about building things.</p>
+    <div class="socials reveal">
+      <a href="https://www.instagram.com/pdx.heathrow" target="_blank" class="social-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.tiktok.com/@pdx.heathrow" target="_blank" class="social-pill">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13.2a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-.8-.07 4.86 4.86 0 01-3.39-2.13V2h3.45v.44a4.83 4.83 0 001.55 4.25z"/></svg>
+        Garden
+      </a>
+      <a href="https://www.tiktok.com/@heathrow.andrews" target="_blank" class="social-pill">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13.2a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-.8-.07 4.86 4.86 0 01-3.39-2.13V2h3.45v.44a4.83 4.83 0 001.55 4.25z"/></svg>
+        TikTok
+      </a>
+      <a href="https://www.tiktok.com/@podcast.material.podcast" target="_blank" class="social-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        Podcast
+      </a>
+      <a href="https://www.linkedin.com/in/heathrow-andrews-272762257/" target="_blank" class="social-pill">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <p class="email-line reveal">Or just email me — <a href="mailto:projects@heathrowandrews.com">projects@heathrowandrews.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2026 Heathrow Andrews</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
